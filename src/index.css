@@ -1,0 +1,15 @@
+@import "/node_modules/bootstrap/dist/css/bootstrap.min.css";
+
+body{
+    background-color: black ;
+}
+.textcolor{
+    color:white;
+}
+.textcolor:hover{
+    color: rgb(228, 23, 23);
+}
+
+.top{
+    margin-top: 5em;
+}
