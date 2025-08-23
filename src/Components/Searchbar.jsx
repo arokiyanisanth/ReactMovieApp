@@ -9,7 +9,7 @@ const Searchbar = ({ name }) => {
     const [searchResults, setSearchResults] = useState([]);
     const [playVideo, setPlayVideo] = useState([]);
 
-    const SearchUrl = 'https://api.themoviedb.org/3/search/multi?api_key=5c2d55cf031ba7470b2e93f8b0118807&query=';
+    const SearchUrl = 'https://api.themoviedb.org/3/search/multi?&include_adult=false&api_key=5c2d55cf031ba7470b2e93f8b0118807&query=';
     useEffect(() => { handleUrl() }, [name]);
 
     const handleUrl = async () => {
@@ -50,15 +50,17 @@ const Searchbar = ({ name }) => {
     // clear the search list once the movie is clicked
     const handleWatchTrailer = () => {
     setSearchResults([]); 
+    
     };
 
     return (
         <>
 
             {/* {searchTerm && <h1>{searchTerm}</h1>} */}
-            {
+           <div className="container width">
+            <div className="row"> {
                 searchResults && searchResults.map((data, index) => (
-                    <div className="col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-flex justify-content-center" key={index}>
+                    <div className="col-4 col-sm-6 col-md-4 col-lg-3 mb-4 d-flex justify-content-center " key={index}>
 
                         <div class="card" style={{ width: '18rem' }} key={index}>
                             <img src={`https://image.tmdb.org/t/p/original${data.poster_path}`} class="card-img-top" alt={data.original_title} />
@@ -69,7 +71,7 @@ const Searchbar = ({ name }) => {
                                 <p className="card-text"><strong>Ratings:</strong>  {data.vote_average}</p>
                                 {/* <input type="button" className="btn btn-primary text-center " value="Watch Trailer" onClick={() => handleTrailerClick(data.id)} /> */}
                                 {/* <Link to={`/trailer/${data.id}`} > <input type="button" className="btn btn-primary text-center " value="Watch Trailer"  onWatchTrailer={handleWatchTrailer}/></Link> OLD BUTTON  */}
-                                <Link to={`/trailer/${data.id}/${data.original_title}/${data.overview}`}><button className="btn btn-primary text-center"onClick={handleWatchTrailer}>Watch Trailer</button></Link> 
+                                <Link to={`/trailer/${data.id}/${data.original_title}/${data.overview}`} className="text-center"><button className="btn btn-primary text-center" onClick={handleWatchTrailer}>Watch Trailer</button></Link>
                                 {/* THE ABOVE BUTTON IS USED TO MAKE TH BUTTON REFRESH AFTER CLICKING THE BUTTON  */}
 
 
@@ -80,7 +82,8 @@ const Searchbar = ({ name }) => {
                     </div>
 
                 ))
-            }
+            }</div>
+           </div>
         </>
     )
 

@@ -13,3 +13,20 @@ body{
 .top{
     margin-top: 5em;
 }
+
+@media (max-width: 768px) {
+    .top{
+        margin-right: 8em;
+    }
+   
+    .textsize{
+        font-size: 3rem;
+        
+    }
+    .width{
+      
+       min-width: 100vh;
+    }
+   
+   
+}
